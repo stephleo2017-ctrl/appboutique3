@@ -21,7 +21,14 @@ class ProductForm
                     ->required(),
                 Textarea::make('description')
                     ->columnSpanFull(),
-                FileUpload::make('photo'),
+                FileUpload::make('photo')
+                ->image()->label('Photo du produit')
+                ->image()
+                //->disk('public')
+                ->directory('products')
+                //->visibility('public')
+                ->imageEditor()
+                ->maxSize(2000),
                 TextInput::make('miniature'),
                 TextInput::make('price')
                     ->required()
